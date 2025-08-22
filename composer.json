@@ -1,0 +1,19 @@
+{
+    "name": "lenovo/php-session-management-jwt",
+    "description": "belajar management php dengan jwt",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Lenovo\\PhpSessionManagementJwt\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Hendy Nur Sholeh",
+            "email": "hendynursholeh7213@gmail.com"
+        }
+    ],
+    "require": {
+        "firebase/php-jwt": "^6.11"
+    }
+}
