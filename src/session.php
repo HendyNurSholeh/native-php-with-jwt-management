@@ -37,7 +37,8 @@ class SessionManager
         if($_COOKIE['X-JWT-SESSION']){
             $jwt = $_COOKIE['X-JWT-SESSION'];
             try {
-                $payload = \Firebase\JWT\JWT::decode($jwt, SessionManager::$SECRET_KEY, ['HS256']);
+                $key = new \Firebase\JWT\Key(SessionManager::$SECRET_KEY, 'HS256');
+                $payload = \Firebase\JWT\JWT::decode($jwt, $key);
                 return new Session(username: $payload->username, role: $payload->role);
             }catch (Exception $exception){
                 throw new Exception("User is not login");
